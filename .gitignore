@@ -16,3 +16,6 @@ dist/*
 
 # claude plugin eval output
 evals/results/
+
+# Downloaded F-Droid study data and analysis output
+fdroid-study/

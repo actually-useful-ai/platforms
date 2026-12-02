@@ -1,6 +1,5 @@
 # Project Plan
 
-Maintainer: Luke Steuber  
 Current suite version: 0.4.0
 
 ## Objective
@@ -20,7 +19,8 @@ Build one canonical, portable suite for platform delivery and publishing workflo
 - Explicit track states; later states are never inferred from earlier ones.
 - KDP upload-bundle pipeline from `book.yml` (EPUB, cover geometry, validation, checklist; no submit).
 - Canonical skill and agent prose for the full inventory.
-- Ambient Time used read-only as an acceptance fixture for detection.
+- Ambient Time used read-only as an acceptance fixture for detection, with an
+  explicit path or `AMBIENT_TIME_FIXTURE` configuration.
 
 ### Canonical skill consolidation (0.3.0)
 
@@ -58,7 +58,7 @@ Build one canonical, portable suite for platform delivery and publishing workflo
 
 ### F-Droid main catalog skill (unreleased)
 
-- Added `platforms-fdroid`, grounded in a counted study of 180 merged and 120
+- Added `platforms-fdroid`, grounded in a counted study of 180 merged and 300
   closed fdroiddata "New App" requests (October and November 2026) rather than
   in one author's submissions. The skill stops for the owner before every
   release, merge request, comment and commit to an open request.

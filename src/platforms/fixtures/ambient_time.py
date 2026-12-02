@@ -4,11 +4,10 @@
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 from platforms.adapters.base import read_platforms_yml
-
-DEFAULT_AMBIENT = Path("/Users/luke/workspace/ambient-time")
 
 # Keep in sync with ambient-time/appstores/build/catalog.mjs TEST_PACK_FACE_IDS.
 TEST_PACK_FACE_IDS = (
@@ -20,7 +19,10 @@ TEST_PACK_FACE_IDS = (
 
 
 def ambient_root(path: Path | None = None) -> Path:
-    return (path or DEFAULT_AMBIENT).expanduser().resolve()
+    configured = path if path is not None else os.environ.get("AMBIENT_TIME_FIXTURE")
+    if not configured:
+        raise ValueError("Pass a fixture path or set AMBIENT_TIME_FIXTURE")
+    return Path(configured).expanduser().resolve()
 
 
 def load_listed_platforms(project: Path) -> list[str]:

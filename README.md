@@ -1,6 +1,6 @@
 # Platforms and Publishing Suite
 
-`platforms` is the canonical cross-client home for portable platform-delivery and publishing workflows maintained by Luke Steuber. Version 0.4.0 has ten canonical skills, the newest being `platforms-fdroid`, and keeps 15 legacy names as explicit aliases.
+`platforms` is a Python CLI and portable skill suite for platform packaging, accessibility checks, and publishing preparation. I maintain version 0.4.0 with ten canonical skills, including `platforms-fdroid`, and 15 legacy names as explicit aliases.
 
 ## What it does
 
@@ -28,7 +28,7 @@ PYTHONPATH=src:tools:. python3 -m unittest discover -s tests -v
 ```
 
 The suite itself has no runtime dependencies. `tests/test_suite_schema.py` needs
-the `test` extra, and skips nothing when it is absent — the module fails to
+the `test` extra, and skips nothing when it is absent. The module fails to
 import instead, so install the extra before treating a run as complete.
 
 Homebrew and other PEP 668 Python installations refuse to install into the
@@ -118,7 +118,8 @@ requirement cannot be confirmed.
 ## Ambient Time fixture
 
 See [Ambient Time fixture](docs/ambient-time-fixture.md) for the read-only acceptance
-project, test-pack face ids, and smoke commands.
+project, test-pack face ids, and smoke commands. Set `AMBIENT_TIME_FIXTURE` to its
+checkout path to run those acceptance tests; they skip when it is not configured.
 
 ## Skills and agents
 
@@ -148,22 +149,3 @@ Accessibility is a first-order requirement: keyboard/remote navigation, focus vi
 ## License
 
 This project ships under the [MIT License](LICENSE).
-
-## Author and maintainer
-
-**Luke “Luke” Steuber**  
-Speech-language pathologist · Linguist · Product nerd · Occasional code gremlin
-
-| Where to find Luke | Link |
-|---|---|
-| Website | <https://lukesteuber.com> |
-| Playground | <https://assisted.site> |
-| Email | <luke@lukesteuber.com> |
-| Bluesky | <https://bsky.app/profile/lukesteuber.com> |
-| LinkedIn | <https://www.linkedin.com/in/lukesteuber/> |
-| GitHub | <https://github.com/lukeslp> |
-| Ollama models | <https://ollama.com/coolhand> |
-| Newsletter | <https://lukesteuber.substack.com/> |
-| Tip jar | <https://usefulai.lemonsqueezy.com/buy/bf6ce1bd-85f5-4a09-ba10-191a670f74af> |
-
-All code, documentation, diagrams, haikus, and rogue ASCII art in this repository are released under the MIT License by Luke Steuber.

@@ -6,6 +6,8 @@ All notable changes to the Platforms and Publishing Suite are documented here.
 
 ### Changed
 
+- Ambient Time fixture helpers require an explicit path or
+  `AMBIENT_TIME_FIXTURE`; acceptance tests skip when it is not configured.
 - Color-vision checks require simulated deuteranopia only. Protanopia,
   tritanopia and grayscale are optional, except the KDP grayscale check,
   since many e-readers show grayscale only.
