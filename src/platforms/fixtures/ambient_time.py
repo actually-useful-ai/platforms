@@ -8,19 +8,17 @@ from pathlib import Path
 
 from platforms.adapters.base import read_platforms_yml
 
-DEFAULT_AMBIENT = Path("/Users/luke/workspace/ambient-time")
-
 # Keep in sync with ambient-time/appstores/build/catalog.mjs TEST_PACK_FACE_IDS.
 TEST_PACK_FACE_IDS = (
     "tv-dial",
     "tv-cosmic",
     "tv-word-grid",
-    "clk-binary",
+    "clk-cistercian",
 )
 
 
 def ambient_root(path: Path | None = None) -> Path:
-    return (path or DEFAULT_AMBIENT).expanduser().resolve()
+    return (path or Path.home() / "workspace" / "ambient-time").expanduser().resolve()
 
 
 def load_listed_platforms(project: Path) -> list[str]:

@@ -118,7 +118,7 @@ requirement cannot be confirmed.
 ## Ambient Time fixture
 
 See [Ambient Time fixture](docs/ambient-time-fixture.md) for the read-only acceptance
-project, test-pack face ids, and smoke commands.
+project at `~/workspace/ambient-time`, test-pack face ids, and smoke commands.
 
 ## Skills and agents
 

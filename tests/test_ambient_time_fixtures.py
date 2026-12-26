@@ -1,21 +1,30 @@
 # File Purpose: Read-only Ambient Time fixture detection for device adapters.
 # Primary Functions/Classes: AmbientTimeFixtureTests.
-# Inputs/Outputs: Uses /Users/luke/workspace/ambient-time when present; skips otherwise.
+# Inputs/Outputs: Uses ~/workspace/ambient-time when present; skips otherwise.
 
 from __future__ import annotations
 
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from platforms.adapters.registry import get_adapter
 from platforms.fixtures.ambient_time import (
     TEST_PACK_FACE_IDS,
+    ambient_root,
     load_listed_platforms,
     manifest_face_ids,
     www_manifest_path,
 )
 
-AMBIENT = Path("/Users/luke/workspace/ambient-time")
+AMBIENT = ambient_root()
+
+
+class AmbientRootTests(unittest.TestCase):
+    def test_default_uses_home_directory(self) -> None:
+        with patch.object(Path, "home", return_value=Path("/example")):
+            self.assertEqual(ambient_root(), Path("/example/workspace/ambient-time"))
+            self.assertEqual(ambient_root(Path("/custom")), Path("/custom"))
 
 
 @unittest.skipUnless(AMBIENT.is_dir(), "Ambient Time fixture not present")

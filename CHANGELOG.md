@@ -6,6 +6,7 @@ All notable changes to the Platforms and Publishing Suite are documented here.
 
 ### Changed
 
+- Resolve the Ambient Time fixture from the current home directory and match the current Cistercian test face.
 - Color-vision checks require simulated deuteranopia only. Protanopia,
   tritanopia and grayscale are optional, except the KDP grayscale check,
   since many e-readers show grayscale only.

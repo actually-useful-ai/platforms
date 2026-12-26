@@ -20,7 +20,7 @@ Build one canonical, portable suite for platform delivery and publishing workflo
 - Explicit track states; later states are never inferred from earlier ones.
 - KDP upload-bundle pipeline from `book.yml` (EPUB, cover geometry, validation, checklist; no submit).
 - Canonical skill and agent prose for the full inventory.
-- Ambient Time used read-only as an acceptance fixture for detection.
+- Ambient Time detection reads a fixture under the current user’s home directory.
 
 ### Canonical skill consolidation (0.3.0)
 
